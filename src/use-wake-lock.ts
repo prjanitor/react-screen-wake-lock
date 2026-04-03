@@ -41,7 +41,7 @@ export const useWakeLock = ({
 
         wakeLock.current.onrelease = (e: Event) => {
           // Default to `true` - `released` API is experimental: https://caniuse.com/mdn-api_wakelocksentinel_released
-          setReleased((wakeLock.current && wakeLock.current.released) || true);
+          setReleased((wakeLock.current && wakeLock.current.released) || false);
           onRelease && onRelease(e);
           wakeLock.current = null;
         };
